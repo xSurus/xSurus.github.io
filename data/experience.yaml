@@ -3,7 +3,7 @@
   period: Jun - Sep 2026
   note: "YouTube Shopping C++ serving telemetry and slice-based alerting (<24h detection across 100+ merchants); 20% JAX/NanoDO project pre-training FoX-inspired forget-gated LMs on 16 A100 GPUs (+10% NIAH retrieval)."
 
-- org: tabular
+- org: Tabula (YC S24)
   role: Data Science Intern
   period: Jul - Oct 2025
   note: "Shipped gradient-boosted tree models in Python cutting manual B2B invoice corrections by 40%; owned Azure ML CI/CD, evaluation, drift monitoring, and automated retraining."
@@ -11,7 +11,7 @@
 - org: BCG X
   role: Visiting AI Engineer
   period: Mar - Jun 2025
-  note: "Cut regulated biopharma content creation cycles by 40% with a constraint-enforcing LLM MVP; built AWS (S3, Lambda, Glue) pipelines across 100+ client data sources."
+  note: "Built an LLM platform for regulated biopharma study documents, including an agentic R-to-Python translation tool, cutting content creation cycles by 40%; built AWS (S3, Lambda, Glue) pipelines across 100+ client data sources."
 
 - org: Optiverse
   role: Software Engineer

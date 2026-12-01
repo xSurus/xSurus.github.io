@@ -14,4 +14,4 @@ hugo server -D
 - `data/projects.yaml`: Selected research, open-source contributions, and engineering projects
 - `data/experience.yaml`: Industry experience and ETH Zurich education
 - `content/writing/`: Technical notes (rendered automatically on the homepage when non-empty)
-- `static/cv.pdf` and `static/cv-swe.pdf`: Canonical ATS-verified A4 CV PDFs (ML Research and SWE/ML Systems)
+- `static/cv.pdf`: Canonical ATS-verified A4 CV PDF

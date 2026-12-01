@@ -22,7 +22,7 @@
 - title: "Monocular Depth Estimation Under Distribution Shift"
   year: "2026"
   badge: "ETH CIL"
-  description: "Paired a frozen DINOv2 ViT-L/14 encoder with a trainable DPT head predicting depth and VGGT-inspired confidence. Diagnosed vegetation under-representation via a CLIP scene audit and mitigated shift using diffusion-generated synthetic scenes and CLIP-gated SAM refinement."
+  description: "Paired a frozen DINOv2 ViT-L/14 encoder with a trainable DPT head predicting depth and VGGT-inspired confidence. Diagnosed an 18x vegetation distribution shift across 22,605 train / 591 test images via a CLIP scene audit and mitigated it using diffusion-generated synthetic scenes and CLIP-gated SAM refinement."
   links:
     - label: "Code"
       url: "https://github.com/xSurus/CIL_Monocular_depth"
