@@ -22,18 +22,10 @@
 - title: "Monocular Depth Estimation Under Distribution Shift"
   year: "2026"
   badge: "ETH CIL"
-  description: "Paired a frozen DINOv2 ViT-L/14 encoder with a trainable DPT head predicting depth and VGGT-inspired confidence. Diagnosed an 18x vegetation distribution shift across 22,605 train / 591 test images via a CLIP scene audit and mitigated it using diffusion-generated synthetic scenes and CLIP-gated SAM refinement."
+  description: "Paired a frozen DINOv2 ViT-L/14 encoder with a trainable DPT head in PyTorch predicting depth and VGGT-inspired confidence. Diagnosed an 18x vegetation distribution shift across 22,605 train / 591 test images via a CLIP scene audit and mitigated it using diffusion-generated synthetic scenes and CLIP-gated SAM refinement."
   links:
     - label: "Code"
       url: "https://github.com/xSurus/CIL_Monocular_depth"
-
-- title: "Invoice Supplier Matching"
-  year: "2025"
-  badge: "PyTorch / NLP"
-  description: "Automated invoice-text to supplier entity matching by fine-tuning Sentence Transformers in PyTorch with triplet loss and calibrated confidence analysis (93.4% unfiltered accuracy across 226 invoices; up to 98.5% on primary client)."
-  links:
-    - label: "Code"
-      url: "https://github.com/xSurus/invoice-matcher"
 
 - title: "Soot & Steel"
   year: "2026"
