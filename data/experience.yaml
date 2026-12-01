@@ -1,7 +1,34 @@
-- [Google, SRE Intern (with 20% LLM pre-training project), 2026]
-- [tabular, Data Science Intern, 2025]
-- [BCG X, Visiting AI Engineer, 2025]
-- [Optiverse, Software Engineer, 2024–25]
-- [Evoleen (DigeHealth), Software Engineering Intern, 2024]
-- [ETH Zurich, "MSc Computer Science, ML track", 2024–27]
-- [ETH Zurich, BSc Computer Science, 2020–24]
+- org: Google
+  role: SRE Intern (with 20% LM pre-training project)
+  period: Jun - Sep 2026
+  note: "YouTube Shopping C++ serving telemetry and slice-based alerting (<24h detection across 100+ merchants); 20% JAX/NanoDO project pre-training FoX-inspired forget-gated LMs on 16 A100 GPUs (+10% NIAH retrieval)."
+
+- org: tabular
+  role: Data Science Intern
+  period: Jul - Oct 2025
+  note: "Shipped gradient-boosted tree models in Python cutting manual B2B invoice corrections by 40%; owned Azure ML CI/CD, evaluation, drift monitoring, and automated retraining."
+
+- org: BCG X
+  role: Visiting AI Engineer
+  period: Mar - Jun 2025
+  note: "Cut regulated biopharma content creation cycles by 40% with a constraint-enforcing LLM MVP; built AWS (S3, Lambda, Glue) pipelines across 100+ client data sources."
+
+- org: Optiverse
+  role: Software Engineer
+  period: Oct 2024 - Mar 2025
+  note: "Scaled platform 10x to 1,000 users and 1,000+ daily analyzed meetings via third-party B2B React integrations."
+
+- org: Evoleen AG (DigeHealth)
+  role: Software Engineering Intern
+  period: Apr - Jul 2024
+  note: "Shipped alpha digital health app from zero to release in 3 months as sole engineer in Flutter/Dart."
+
+- org: ETH Zurich
+  role: MSc Computer Science, Machine Learning Track (GPA 5.0/6.0)
+  period: Sep 2024 - May 2027
+  note: "Thesis: Unitree G1 humanoid RL motion tracking with learned world models. Coursework: Probabilistic AI, Large-Scale AI Engineering, Generative AI, Big Data."
+
+- org: ETH Zurich
+  role: BSc Computer Science, Machine Learning Focus (GPA 5.0/6.0)
+  period: Sep 2020 - Feb 2024
+  note: "Coursework: Machine Learning, Machine Learning for Genomics, Algorithms."

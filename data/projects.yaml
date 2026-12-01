@@ -1,39 +1,50 @@
-# Shown on the homepage in this order. image is optional (path under static/).
-- title: LeRobot contributions
-  year: 2026
-  text: >-
-    Bug fixes and features for Hugging Face's open-source robot learning library.
-    Merged: per-episode simulator metrics in eval output. More PRs in review.
-  links:
-    - [merged PR, https://github.com/huggingface/lerobot/pull/5279]
-    - [all PRs, "https://github.com/huggingface/lerobot/pulls?q=author%3AxSurus"]
+- title: "Unitree G1 Humanoid Motion Tracking with Learned World Models"
+  year: "2026 - 2027"
+  badge: "MSc Thesis"
+  description: "Reinforcement learning for Unitree G1 whole-body motion tracking using learned differentiable world models (mjlab / MuJoCo Warp). Studying gradient alignment between simulator and learned dynamics, per-rollout gradient capping, and sim-to-real robustness to external pushes, actuator latency, and mass shifts."
+  # Code and rollout preview video will be linked upon public release.
+  # video: "img/g1-rollout.mp4"
+  # poster: "img/g1-rollout-poster.jpg"
+  # links:
+  #   - label: "Code"
+  #     url: "https://github.com/xSurus/supermimic/tree/thesis"
 
-- title: Soot & Steel
-  year: 2026
-  image: img/soot-steel.jpg
-  text: >-
-    4-player co-op survival game built in MonoGame by a team of six for ETH's Game Programming Lab.
-    I owned design, engine and gameplay. Audience Award (1st of 15 teams) and Jury Award (3rd)
-    at the ETH Game Technology Center showcase; presented at Gamescom.
+- title: "Hugging Face LeRobot"
+  year: "2026"
+  badge: "Open Source"
+  description: "Upstream contributions to Hugging Face's open-source robot learning library. Merged PR #5279 preserving per-episode simulator metrics in eval_info.json (lerobot-eval and in-training eval) with unit tests; 4 open PRs covering atomic dataset rollback, episode metadata preservation, video encoder config, and Unitree G1 / Isaac docs, plus 7 upstream PR reviews."
   links:
-    - [trailer, https://www.youtube.com/watch?v=7cGiY-7hZrk]
-    - [play on itch.io, https://olliesara.itch.io/soot-steel]
-    - [code, https://github.com/xSurus/SootAndSteel]
+    - label: "Merged PR #5279"
+      url: "https://github.com/huggingface/lerobot/pull/5279"
+    - label: "All PRs"
+      url: "https://github.com/huggingface/lerobot/pulls?q=author%3AxSurus"
 
-- title: Monocular depth estimation under distribution shift
-  year: 2026
-  text: >-
-    Computational Intelligence Lab project. Frozen DINOv2 ViT-L encoder with a DPT head predicting
-    depth and confidence. A CLIP-based audit found vegetation scenes under-represented in training,
-    so we added diffusion-generated overgrown images and a CLIP-gated SAM refinement stage.
+- title: "Monocular Depth Estimation Under Distribution Shift"
+  year: "2026"
+  badge: "ETH CIL"
+  description: "Paired a frozen DINOv2 ViT-L/14 encoder with a trainable DPT head predicting depth and VGGT-inspired confidence. Diagnosed vegetation under-representation via a CLIP scene audit and mitigated shift using diffusion-generated synthetic scenes and CLIP-gated SAM refinement."
   links:
-    - [code, https://github.com/xSurus/CIL_Monocular_depth]
+    - label: "Code"
+      url: "https://github.com/xSurus/CIL_Monocular_depth"
 
-- title: Rusty Trader
-  year: 2022
-  text: >-
-    Rust CLI that follows US senators' disclosed stock trades and mirrors them through Alpaca's
-    trading API, running on a Raspberry Pi.
+- title: "Invoice Supplier Matching"
+  year: "2025"
+  badge: "PyTorch / NLP"
+  description: "Automated invoice-text to supplier entity matching by fine-tuning Sentence Transformers in PyTorch with triplet loss and calibrated confidence analysis (93.4% unfiltered accuracy across 226 invoices; up to 98.5% on primary client)."
   links:
-    - [code, https://github.com/xSurus/rusty_trader]
-    - [write-up, /posts/2022/12/rusty-trader/]
+    - label: "Code"
+      url: "https://github.com/xSurus/invoice-matcher"
+
+- title: "Soot & Steel"
+  year: "2026"
+  badge: "ETH GTC Award"
+  description: "4-player co-op survival game built in C# / MonoGame across a 6-person team (545 commits); owned game design, custom engine systems, and gameplay architecture. Won 1st of 15 teams (Audience Award) and 3rd place (Jury Award, Studio Gobo) at the ETH Game Technology Center showcase; presented at Gamescom, Cologne."
+  image: "img/soot-steel.jpg"
+  alt: "Gameplay screenshot of Soot and Steel, a 4-player co-op survival game built in C# and MonoGame"
+  links:
+    - label: "Code"
+      url: "https://github.com/xSurus/SootAndSteel"
+    - label: "Trailer"
+      url: "https://www.youtube.com/watch?v=7cGiY-7hZrk"
+    - label: "Play on itch.io"
+      url: "https://olliesara.itch.io/soot-steel"

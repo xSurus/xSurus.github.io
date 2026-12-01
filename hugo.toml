@@ -1,13 +1,23 @@
 baseURL = "https://www.schlieper.ch/"
-title = "Alexander Schlieper"
 locale = "en-us"
+title = "Alexander Schlieper"
 enableRobotsTXT = true
 disableKinds = ["taxonomy", "term"]
 
 [permalinks]
-  posts = "/posts/:year/:month/:title/"
+  writing = "/writing/:year/:month/:slug/"
+  posts = "/posts/:year/:month/:slug/"
 
 [params]
-  description = "Alexander Schlieper. MSc Computer Science at ETH Zurich, machine learning and ML systems."
+  subtitle = "MSc Computer Science, ETH Zurich | ML Research, RL & ML Systems"
+  location = "Zurich, Switzerland"
+  work_auth = "Swiss/EU Work Authorized"
+  graduation = "May 2027"
+  description = "Alexander Schlieper. MSc Computer Science (ML track) at ETH Zurich, graduating May 2027. Humanoid RL with learned world models, JAX LM pre-training, and ML systems."
   github = "https://github.com/xSurus"
   linkedin = "https://www.linkedin.com/in/alexander-schlieper"
+  cv_ml = "/cv.pdf"
+  cv_swe = "/cv-swe.pdf"
+  email_user = "alexander"
+  email_domain = "schlieper.ch"
+  og_image = ""

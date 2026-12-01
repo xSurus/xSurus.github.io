@@ -1,5 +1,12 @@
 {{ define "main" }}
-<h1>{{ .Title }}</h1>
-<p class="sub">{{ .Date.Format "January 2, 2006" }}</p>
-{{ .Content }}
+<a class="back-link" href="{{ "/" | relURL }}">&larr; {{ site.Title }}</a>
+<article>
+  <header>
+    <h1>{{ .Title }}</h1>
+    {{- if not .Date.IsZero }}
+    <p class="meta">{{ .Date.Format "January 2, 2006" }} &middot; {{ .ReadingTime }} min read</p>
+    {{- end }}
+  </header>
+  {{ .Content }}
+</article>
 {{ end }}

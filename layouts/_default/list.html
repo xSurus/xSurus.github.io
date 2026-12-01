@@ -1,6 +1,14 @@
 {{ define "main" }}
+<a class="back-link" href="{{ "/" | relURL }}">&larr; {{ site.Title }}</a>
 <h1>{{ .Title }}</h1>
-<ul class="plain">
-{{ range .Pages }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a><span class="muted">{{ .Date.Format "2006" }}</span></li>{{ end }}
+<ul class="notes-list" style="margin-top: 1.25rem;">
+  {{- range .Pages.ByDate.Reverse }}
+    {{- if not .Params.noindex }}
+    <li>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      <span class="note-date">{{ .Date.Format "Jan 2006" }}</span>
+    </li>
+    {{- end }}
+  {{- end }}
 </ul>
 {{ end }}

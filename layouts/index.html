@@ -1,32 +1,106 @@
 {{ define "main" }}
-<h1>{{ site.Title }}</h1>
-<p class="sub">MSc Computer Science, ETH Zurich · Machine learning and ML systems</p>
-<p class="links">
-  <a href="{{ site.Params.github }}">GitHub</a>
-  <a href="{{ site.Params.linkedin }}">LinkedIn</a>
-  <a href="/cv.pdf">CV</a>
-</p>
-{{ .Content }}
+<header class="hero">
+  <h1>{{ site.Title }}</h1>
+  <p class="sub">{{ site.Params.subtitle }}</p>
+  <p class="meta">{{ site.Params.location }} &middot; {{ site.Params.work_auth }} &middot; Graduating {{ site.Params.graduation }}</p>
+  <nav class="links" aria-label="Primary links">
+    {{- with site.Params.cv_ml }}
+      {{- if site.Params.cv_swe }}
+      <a href="{{ . | relURL }}">CV (ML)</a>
+      <a href="{{ site.Params.cv_swe | relURL }}">CV (SWE)</a>
+      {{- else }}
+      <a href="{{ . | relURL }}">CV (PDF)</a>
+      {{- end }}
+    {{- end }}
+    {{- with site.Params.github }}
+    <a href="{{ . }}">GitHub</a>
+    {{- end }}
+    {{- with site.Params.linkedin }}
+    <a href="{{ . }}">LinkedIn</a>
+    {{- end }}
+    {{- if and site.Params.email_user site.Params.email_domain }}
+    <button type="button" class="link-btn" data-u="{{ site.Params.email_user }}" data-d="{{ site.Params.email_domain }}" aria-label="Copy email address">Email</button>
+    <noscript><span class="muted">{{ site.Params.email_user }} [at] {{ site.Params.email_domain }}</span></noscript>
+    {{- end }}
+  </nav>
+</header>
 
-<h2 class="sec">Projects</h2>
-{{ range hugo.Data.projects }}
-<div class="project">
-  {{ with .image }}<img src="/{{ . }}" alt="" loading="lazy">{{ end }}
-  <div>
-    <h3>{{ .title }} <span class="muted">· {{ .year }}</span></h3>
-    <p>{{ .text }}</p>
-    <p class="links">{{ range .links }}<a href="{{ index . 1 }}">{{ index . 0 }}</a>{{ end }}</p>
+<section class="intro">
+  {{ .Content }}
+</section>
+
+<section id="projects">
+  <h2>Research &amp; Projects</h2>
+  <div class="project-list">
+    {{- range hugo.Data.projects }}
+    <article class="project">
+      <div class="project-body">
+        <div class="project-head">
+          <h3>{{ .title }}</h3>
+          {{- with .badge }}<span class="badge">{{ . }}</span>{{ end -}}
+          {{- with .year }}<span class="year">{{ . }}</span>{{ end -}}
+        </div>
+        <p class="project-desc">{{ .description }}</p>
+        {{- with .links }}
+        <div class="project-links">
+          {{- range . }}
+          <a href="{{ .url }}">{{ .label }}</a>
+          {{- end }}
+        </div>
+        {{- end }}
+      </div>
+      {{- if .video }}
+      <div class="project-media">
+        <video autoplay loop muted playsinline preload="metadata"{{ with .poster }} poster="{{ . | relURL }}"{{ end }}>
+          <source src="{{ .video | relURL }}" type="video/mp4">
+        </video>
+      </div>
+      {{- else if .image }}
+      <div class="project-media">
+        <img src="{{ .image | relURL }}" alt="{{ .alt | default .title }}" width="184" height="115" decoding="async">
+      </div>
+      {{- end }}
+    </article>
+    {{- end }}
   </div>
-</div>
-{{ end }}
+</section>
 
-<h2 class="sec">Experience and education</h2>
-<ul class="plain">
-{{ range hugo.Data.experience }}<li><span><strong>{{ index . 0 }}</strong> · {{ index . 1 }}</span><span class="muted">{{ index . 2 }}</span></li>{{ end }}
-</ul>
+<section id="experience">
+  <h2>Experience &amp; Education</h2>
+  <ul class="exp-list">
+    {{- range hugo.Data.experience }}
+    <li>
+      <div class="exp-top">
+        <div class="exp-title">
+          <span class="exp-org">{{ .org }}</span>, <span class="exp-role">{{ .role }}</span>
+        </div>
+        <span class="exp-period">{{ .period }}</span>
+      </div>
+      {{- with .note }}
+      <p class="exp-note">{{ . }}</p>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ul>
+</section>
 
-<h2 class="sec">Old posts</h2>
-<ul class="plain">
-{{ range (where site.RegularPages "Section" "posts") }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a><span class="muted">{{ .Date.Format "2006" }}</span></li>{{ end }}
-</ul>
+{{- $notes := slice -}}
+{{- range where site.RegularPages "Section" "in" (slice "writing" "posts") -}}
+  {{- if not .Params.noindex -}}
+    {{- $notes = $notes | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- if gt (len $notes) 0 }}
+<section id="writing">
+  <h2>Technical Notes</h2>
+  <ul class="notes-list">
+    {{- range $notes.ByDate.Reverse }}
+    <li>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      <span class="note-date">{{ .Date.Format "Jan 2006" }}</span>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
 {{ end }}
