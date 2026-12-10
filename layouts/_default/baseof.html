@@ -18,10 +18,11 @@
   <meta property="og:type" content="{{ cond .IsHome "website" "article" }}">
   <meta property="og:url" content="{{ .Permalink }}">
   <meta property="og:site_name" content="{{ site.Title }}">
-  {{- with site.Params.og_image }}
+  {{- $ogImage := .Params.og_image | default site.Params.og_image -}}
+  {{- with $ogImage }}
   <meta property="og:image" content="{{ . | absURL }}">
   {{- end }}
-  <meta name="twitter:card" content="{{ cond (ne (site.Params.og_image | default "") "") "summary_large_image" "summary" }}">
+  <meta name="twitter:card" content="{{ cond (ne ($ogImage | default "") "") "summary_large_image" "summary" }}">
   <meta name="twitter:title" content="{{ $pageTitle }}">
   <meta name="twitter:description" content="{{ $pageDesc }}">
 
@@ -258,6 +259,33 @@
       color: var(--muted);
     }
     article header { margin-bottom: 1.5rem; }
+    article h2 {
+      margin: 2rem 0 0.75rem;
+      font-size: 1.2rem;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+      text-transform: none;
+      color: var(--fg);
+    }
+    article h3 {
+      margin: 1.35rem 0 0.5rem;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--fg);
+    }
+    article ul, article ol {
+      margin: 0 0 1rem;
+      padding-left: 1.35rem;
+    }
+    article li { margin-bottom: 0.45rem; }
+    article figure {
+      margin: 1.4rem 0;
+    }
+    article figcaption {
+      margin-top: 0.45rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
     article pre {
       overflow-x: auto;
       padding: 0.9rem 1rem;
@@ -269,10 +297,21 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.9em;
     }
+    article p code, article li code {
+      padding: 0.1rem 0.32rem;
+      border-radius: 4px;
+      background: var(--code-bg);
+    }
     article img {
+      display: block;
       max-width: 100%;
       height: auto;
+      margin: 1.25rem 0;
       border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    article figure img {
+      margin: 0;
     }
 
     @media (max-width: 600px) {
