@@ -14,7 +14,7 @@ Browser-based MuJoCo policy viewers like `mjswan`, `humanoid-policy-viewer`, and
 
 [PushBot](https://schlieper.ch/pushbot/) puts a Unitree G1 humanoid physics simulation and a recurrent reinforcement learning locomotion policy directly in a static browser tab. You can steer the robot with `W/A/S/D`, drag any body part to shove it, throw blocks at it, perturb latency and friction live, and inspect the resulting contact forces and Capture Point margin as they happen.
 
-![PushBot running a nominal Unitree G1 alongside a translucent orange counterfactual ghost twin with +36 ms control latency and live ground reaction force X-ray](/images/pushbot/ghost-xray.png)
+![PushBot running a nominal Unitree G1 recovering upright while the translucent orange +36 ms control latency counterfactual ghost twin falls at 0.86 s, with live ground reaction force X-ray and Capture Point plot](/images/pushbot/ghost-xray.png)
 
 ## How it fits in a static browser tab
 
@@ -32,13 +32,16 @@ Both worlds start from a shared state, receive identical `W/A/S/D` velocity comm
 
 Under a 17 N·s lateral shove, the primary policy at default conditions plants a recovery step while the `+36 ms` latency or `0.30x` floor friction ghost loses balance; across the 16-direction push survival sweep, average survivable push drops from 27.8 to 12.5 N·s under the combined perturbation (a 55.1% drop). Unitree's policy is weaker against pushes toward its right.
 
+![Push survival map comparing nominal and combined perturbation](/images/pushbot/survival-map.png)
+*Push survival map across 16 directions and 5 impulse levels (worst case over 4 gait phases): average survivable push drops from 27.8 N·s (46% nominal) to 12.5 N·s (18% under the combined perturbation).*
+
 ## Live physics X-ray and custom `.onnx` drop-in
 
 PushBot extracts 3D ground-reaction forces directly from MuJoCo's constraint force buffer (`efc_force`) at active foot-floor contacts and renders them as scaled 3D arrows under each foot. Per-joint torque saturation halos highlight leg actuators as they approach their limits so ankle pitch or knee saturation is visible before a fall begins. The Linear Inverted Pendulum Model (LIPM) instantaneous Capture Point is computed relative to the foot support polygon, plotting both center of mass and Capture Point live alongside the capture point distance to the support polygon in centimeters.
 
 Raycasting against the G1 meshes lets you click and drag any link (shoulder, torso, hip, leg) with a live impulse readout in `N·s`. A push survival map runs a 16-direction x 5-impulse survival grid in the browser to compare nominal and perturbed recovery. Dropping any compatible 47-input, 12-output Unitree G1 `.onnx` checkpoint onto the page swaps the active policy in place.
 
-![Dragging the left shoulder of the Unitree G1 to apply a 17 N·s impulse with live LIPM Capture Point margin and deployment perturbation controls](/images/pushbot/shoulder-shove.png)
+![Dragging the right shoulder of the Unitree G1 to apply a 13 N·s impulse with live LIPM Capture Point margin and deployment perturbation controls](/images/pushbot/shoulder-shove.png)
 
 ## Engineering gotchas I hit
 
