@@ -10,7 +10,7 @@ og_image = "images/pushbot/ghost-xray.png"
 
 ## Why build this?
 
-Browser-based MuJoCo policy viewers like `mjswan`, `humanoid-policy-viewer`, and NVIDIA Metatron already run Unitree G1 policies live in the browser. PushBot adds a lockstep counterfactual setup: it clones the full simulation state, including LSTM memory and the latency buffer, into a second world that differs in one parameter. Videos and single-robot runs show that a policy can walk or recover from a shove, while a side-by-side comparison shows how sharply recovery drops under deployment perturbations: in the 16-direction push survival sweep, average survivable impulse falls from 29.4 N·s nominal to 11.9 N·s under the combined perturbation (a 59.6% drop).
+Browser-based MuJoCo policy viewers like `mjswan`, `humanoid-policy-viewer`, and NVIDIA Metatron already run Unitree G1 policies live in the browser. PushBot adds a lockstep counterfactual setup: it clones the full simulation state, including LSTM memory and the latency buffer, into a second world that differs in one parameter. Videos and single-robot runs show that a policy can walk or recover from a shove, while a side-by-side comparison shows how sharply recovery drops under deployment perturbations: in the 16-direction push survival sweep (worst case over 4 gait phases), average survivable push drops from 27.8 to 12.5 N·s under the combined perturbation (a 55.1% drop).
 
 [PushBot](https://schlieper.ch/pushbot/) puts a Unitree G1 humanoid physics simulation and a recurrent reinforcement learning locomotion policy directly in a static browser tab. You can steer the robot with `W/A/S/D`, drag any body part to shove it, throw blocks at it, perturb latency and friction live, and inspect the resulting contact forces and Capture Point margin as they happen.
 
@@ -30,7 +30,7 @@ Single-robot sliders make it hard to tell whether a fall happened because of the
 
 Both worlds start from a shared state, receive identical `W/A/S/D` velocity commands, and absorb identical external impulses on the same simulation tick. The orange ghost differs from the primary in one setting: +36 ms action delay (18 physics steps), 0.30x floor friction, or 0.60x torque. The +36 ms preset corresponds to 18 physics steps at 500 Hz, and the live latency slider covers 0 to 60 ms.
 
-Under a 17 N·s lateral shove, the primary policy at default conditions plants a recovery step while the `+36 ms` latency or `0.30x` floor friction ghost loses balance; across the 16-direction push survival sweep, mean survivable impulse drops from 29.4 N·s nominal to 11.9 N·s under the combined perturbation (a 59.6% drop).
+Under a 17 N·s lateral shove, the primary policy at default conditions plants a recovery step while the `+36 ms` latency or `0.30x` floor friction ghost loses balance; across the 16-direction push survival sweep, average survivable push drops from 27.8 to 12.5 N·s under the combined perturbation (a 55.1% drop). Unitree's policy is weaker against pushes toward its right.
 
 ## Live physics X-ray and custom `.onnx` drop-in
 
