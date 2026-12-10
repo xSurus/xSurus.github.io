@@ -12,9 +12,9 @@
 - title: "PushBot"
   year: "2026"
   badge: "Browser RL Sim"
-  description: "Interactive Unitree G1 humanoid locomotion simulator running 500 Hz MuJoCo 3.3.8 WASM and a 50 Hz recurrent ONNX RL policy (unitree_rl_gym LSTM-64) entirely in a static browser tab. Features a lockstep counterfactual ghost twin (+35 ms latency, 0.30x ice friction, 0.60x weak motors), 3D ground-reaction force and torque X-ray, LIPM Capture Point margin, any-body shove drags, and custom .onnx policy drop-in."
+  description: "Interactive Unitree G1 humanoid locomotion simulator running 500 Hz MuJoCo 3.3.8 WASM and a 50 Hz recurrent ONNX RL policy (unitree_rl_gym LSTM-64) in ONNX Runtime Web (WASM, CPU) inside a static browser tab. Features a lockstep counterfactual ghost twin compared against the primary at default conditions (+36 ms latency, 0.30x ice friction, 0.60x weak motors), 3D ground-reaction force and torque X-ray, LIPM Capture Point margin, any-body shove drags, a push survival map, and custom .onnx policy drop-in."
   image: "images/pushbot/ghost-xray.png"
-  alt: "PushBot browser simulation showing a Unitree G1 humanoid alongside its +35 ms latency counterfactual ghost twin and live ground reaction force X-ray"
+  alt: "PushBot browser simulation showing a Unitree G1 humanoid alongside its +36 ms latency counterfactual ghost twin and live ground reaction force X-ray"
   links:
     - label: "Live App"
       url: "https://schlieper.ch/pushbot/"
