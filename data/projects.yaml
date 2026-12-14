@@ -1,3 +1,19 @@
+- title: "PushBot"
+  year: "2026"
+  badge: "Browser RL Sim"
+  description: "Zero-backend Unitree G1 humanoid locomotion debugger running 500 Hz MuJoCo 3.3.8 WASM and a 50 Hz ONNX Runtime Web (CPU) recurrent LSTM policy (2.38e-6 PyTorch-to-ONNX parity) in a static browser tab. Pairs a lockstep counterfactual twin (+36 ms latency, 0.30x friction, 0.60x torque), 3D contact force X-ray, LIPM Capture Point margin, custom .onnx drop-in, and a 16-direction push survival sweep (27.8 to 12.5 N*s, -55.1% under combined perturbation)."
+  image: "images/pushbot/ghost-xray-thumb.png"
+  image_tone: "light"
+  thumb_url: "https://schlieper.ch/pushbot/"
+  alt: "PushBot browser simulation showing a Unitree G1 humanoid recovering upright alongside its +36 ms latency counterfactual ghost twin and live ground reaction force X-ray"
+  links:
+    - label: "Live App"
+      url: "https://schlieper.ch/pushbot/"
+    - label: "Write-up"
+      url: "/writing/2026/12/pushbot/"
+    - label: "Code"
+      url: "https://github.com/xSurus/pushbot"
+
 - title: "Unitree G1 Humanoid Motion Tracking with Learned World Models"
   year: "2026 - 2027"
   badge: "MSc Thesis"
@@ -8,30 +24,6 @@
   # links:
   #   - label: "Code"
   #     url: "https://github.com/xSurus/supermimic/tree/thesis"
-
-- title: "PushBot"
-  year: "2026"
-  badge: "Browser RL Sim"
-  description: "Interactive Unitree G1 humanoid locomotion simulator running 500 Hz MuJoCo 3.3.8 WASM and a 50 Hz ONNX Runtime Web (WASM, CPU) loop inside a static browser tab. Unitree's pretrained LSTM policy, with a lockstep twin (+36 ms latency, 0.30x floor friction, 0.60x torque), 3D ground-reaction force and torque X-ray, LIPM Capture Point margin, any-body shove drags, a push survival map, and custom .onnx policy drop-in."
-  image: "images/pushbot/ghost-xray.png"
-  alt: "PushBot browser simulation showing a Unitree G1 humanoid alongside its +36 ms latency counterfactual ghost twin and live ground reaction force X-ray"
-  links:
-    - label: "Live App"
-      url: "https://schlieper.ch/pushbot/"
-    - label: "Write-up"
-      url: "/writing/2026/12/pushbot/"
-    - label: "Code"
-      url: "https://github.com/xSurus/pushbot"
-
-- title: "Hugging Face LeRobot"
-  year: "2026"
-  badge: "Open Source"
-  description: "Upstream contributions to Hugging Face's open-source robot learning library. Merged PR #5279 preserving per-episode simulator metrics in eval_info.json (lerobot-eval and in-training eval) with unit tests; 4 open PRs covering atomic dataset rollback, episode metadata preservation, video encoder config, and Unitree G1 / Isaac docs, plus 7 upstream PR reviews."
-  links:
-    - label: "Merged PR #5279"
-      url: "https://github.com/huggingface/lerobot/pull/5279"
-    - label: "All PRs"
-      url: "https://github.com/huggingface/lerobot/pulls?q=author%3AxSurus"
 
 - title: "Monocular Depth Estimation Under Distribution Shift"
   year: "2026"
@@ -46,6 +38,7 @@
   badge: "ETH GTC Award"
   description: "4-player co-op survival game built in C# / MonoGame across a 6-person team (545 commits); owned game design, custom engine systems, and gameplay architecture. Won 1st of 15 teams (Audience Award) and 3rd place (Jury Award, Studio Gobo) at the ETH Game Technology Center showcase; presented at Gamescom, Cologne."
   image: "img/soot-steel.jpg"
+  thumb_url: "https://olliesara.itch.io/soot-steel"
   alt: "Gameplay screenshot of Soot and Steel, a 4-player co-op survival game built in C# and MonoGame"
   links:
     - label: "Code"

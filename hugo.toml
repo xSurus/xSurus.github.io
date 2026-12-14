@@ -20,4 +20,5 @@ disableKinds = ["taxonomy", "term"]
   cv_swe = ""
   email_user = "alexander"
   email_domain = "schlieper.ch"
-  og_image = ""
+  og_image = "images/pushbot/ghost-xray.png"
+  updated = "Dec 2026"

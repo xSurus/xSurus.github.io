@@ -19,8 +19,7 @@
     <a href="{{ . }}">LinkedIn</a>
     {{- end }}
     {{- if and site.Params.email_user site.Params.email_domain }}
-    <button type="button" class="link-btn" data-u="{{ site.Params.email_user }}" data-d="{{ site.Params.email_domain }}" aria-label="Copy email address">Email</button>
-    <noscript><span class="muted">{{ site.Params.email_user }} [at] {{ site.Params.email_domain }}</span></noscript>
+    <a href="mailto:{{ site.Params.email_user }}@{{ site.Params.email_domain }}" class="link-email" data-u="{{ site.Params.email_user }}" data-d="{{ site.Params.email_domain }}" title="Click to copy email or open mail client">Email</a>
     {{- end }}
   </nav>
 </header>
@@ -33,6 +32,10 @@
   <h2>Research &amp; Projects</h2>
   <div class="project-list">
     {{- range hugo.Data.projects }}
+    {{- $thumbUrl := .thumb_url -}}
+    {{- if and (not $thumbUrl) .links (gt (len .links) 0) -}}
+      {{- $thumbUrl = (index .links 0).url -}}
+    {{- end -}}
     <article class="project">
       <div class="project-body">
         <div class="project-head">
@@ -51,19 +54,69 @@
       </div>
       {{- if .video }}
       <div class="project-media">
+        {{- if $thumbUrl }}<a class="project-media-link" href="{{ $thumbUrl }}" aria-label="Open {{ .title }}">{{ end }}
         <video autoplay loop muted playsinline preload="metadata"{{ with .poster }} poster="{{ . | relURL }}"{{ end }}>
           <source src="{{ .video | relURL }}" type="video/mp4">
         </video>
+        {{- if $thumbUrl }}</a>{{ end }}
       </div>
       {{- else if .image }}
-      <div class="project-media">
-        <img src="{{ .image | relURL }}" alt="{{ .alt | default .title }}" width="184" height="115" decoding="async">
+      <div class="project-media{{ if eq .image_tone "light" }} project-media--light{{ end }}">
+        {{- if $thumbUrl }}<a class="project-media-link" href="{{ $thumbUrl }}" aria-label="Open {{ .title }}">{{ end }}
+        <img src="{{ .image | relURL }}" alt="{{ .alt | default .title }}" width="216" height="135" decoding="async">
+        {{- if $thumbUrl }}</a>{{ end }}
       </div>
       {{- end }}
     </article>
     {{- end }}
   </div>
 </section>
+
+{{- with hugo.Data.oss }}
+<section id="open-source">
+  <h2>Open Source Contributions</h2>
+  <ul class="oss-list">
+    {{- range . }}
+    <li class="oss-item">
+      <div class="oss-top">
+        <div class="oss-meta">
+          <a class="oss-repo" href="{{ .repo_url }}">{{ .repo }}</a>
+          <a class="oss-pr" href="{{ .pr_url }}">{{ .pr }}</a>
+          <span class="badge badge--{{ .status_class | default "review" }}">{{ .status }}</span>
+        </div>
+        {{- with .date }}<span class="oss-date">{{ . }}</span>{{ end }}
+      </div>
+      <p class="oss-summary">{{ .summary }}</p>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+
+{{- $notes := slice -}}
+{{- range where site.RegularPages "Section" "in" (slice "writing" "posts") -}}
+  {{- if not .Params.noindex -}}
+    {{- $notes = $notes | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- if gt (len $notes) 0 }}
+<section id="writing">
+  <h2>Technical Notes</h2>
+  <ul class="notes-list">
+    {{- range $notes.ByDate.Reverse }}
+    <li>
+      <div class="note-top">
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        <span class="note-date">{{ .Date.Format "Jan 2006" }}</span>
+      </div>
+      {{- with .Description }}
+      <p class="note-desc">{{ . }}</p>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
 
 <section id="experience">
   <h2>Experience &amp; Education</h2>
@@ -83,24 +136,4 @@
     {{- end }}
   </ul>
 </section>
-
-{{- $notes := slice -}}
-{{- range where site.RegularPages "Section" "in" (slice "writing" "posts") -}}
-  {{- if not .Params.noindex -}}
-    {{- $notes = $notes | append . -}}
-  {{- end -}}
-{{- end -}}
-{{- if gt (len $notes) 0 }}
-<section id="writing">
-  <h2>Technical Notes</h2>
-  <ul class="notes-list">
-    {{- range $notes.ByDate.Reverse }}
-    <li>
-      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-      <span class="note-date">{{ .Date.Format "Jan 2006" }}</span>
-    </li>
-    {{- end }}
-  </ul>
-</section>
-{{- end }}
 {{ end }}

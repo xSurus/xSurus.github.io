@@ -5,8 +5,13 @@
   {{- range .Pages.ByDate.Reverse }}
     {{- if not .Params.noindex }}
     <li>
-      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-      <span class="note-date">{{ .Date.Format "Jan 2006" }}</span>
+      <div class="note-top">
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        <span class="note-date">{{ .Date.Format "Jan 2006" }}</span>
+      </div>
+      {{- with .Description }}
+      <p class="note-desc">{{ . }}</p>
+      {{- end }}
     </li>
     {{- end }}
   {{- end }}
