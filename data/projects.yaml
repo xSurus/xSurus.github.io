@@ -14,16 +14,15 @@
     - label: "Code"
       url: "https://github.com/xSurus/pushbot"
 
-- title: "Unitree G1 Humanoid Motion Tracking with Learned World Models"
-  year: "2026 - 2027"
+- title: "Graph-Based RL & World Models for Offshore Wind Farm O&M"
+  year: "2027"
   badge: "MSc Thesis"
-  description: "Reinforcement learning for Unitree G1 whole-body motion tracking using learned differentiable world models (mjlab / MuJoCo Warp). Studying gradient alignment between simulator and learned dynamics, per-rollout gradient capping, and sim-to-real robustness to external pushes, actuator latency, and mass shifts."
-  # Code and rollout preview video will be linked upon public release.
-  # video: "img/g1-rollout.mp4"
-  # poster: "img/g1-rollout-poster.jpg"
-  # links:
-  #   - label: "Code"
-  #     url: "https://github.com/xSurus/supermimic/tree/thesis"
+  description: "ETH Zurich Master's thesis (starting Jan 2027) at the Chair of Structural Mechanics and Monitoring (IBK, D-BAUG), supervised by Prof. Eleni Chatzi and Lidiya Kalathiparambil Kennedy. Developing graph-based reinforcement learning and world models for erosion-safe operation and maintenance of offshore wind farms."
+
+- title: "Unitree G1 Humanoid Motion Tracking with Learned World Models"
+  year: "Nov - Dec 2026"
+  badge: "Research"
+  description: "Standalone RL research reproducing SuperMimic world-model reinforcement learning for Unitree G1 whole-body motion tracking (matching the 40-clip LAFAN1 benchmark). Built hybrid simulator-state rollouts isolating compounding state drift from learned dynamics error, diagnosed stale-replay instability and per-rollout gradient sensitivity, and developed closed-loop policy-gradient and model-trust diagnostics (mjlab / MuJoCo Warp)."
 
 - title: "Monocular Depth Estimation Under Distribution Shift"
   year: "2026"
